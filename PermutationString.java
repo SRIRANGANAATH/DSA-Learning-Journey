@@ -92,42 +92,91 @@
 
 //------------Optimized--------------
 
-class PermutationString {
+// class PermutationString {
+//     public static void main(String[] args) {
+//         String s1 = "ab";
+//         String s2 = "eidbaooo";
+//         int n1 = s1.length(), n2 = s2.length();
+//         if(n1 > n2){
+//             System.out.println("Invalid");
+//             return;
+//         }
+//         int left = 0, right = n1;
+//         int[] freq = new int[26];
+//         for(int i = 0; i < n1; i++){
+//             freq[s1.charAt(i) - 'a']++;
+//         }
+//         for(int i = 0; i < n1; i++){
+//             freq[s2.charAt(i) - 'a']--;
+//         }
+//         boolean valid = true;
+//         for(int j = 0; j < 26; j++){
+//             if(freq[j] != 0){
+//                 valid = false;
+//                 break;
+//             }
+//         }
+//         if(valid){
+//             System.out.println("Valid");
+//             return;
+//         }
+//         for(int i = n1; i < n2; i++){
+//             freq[s2.charAt(left) - 'a']++;
+//             freq[s2.charAt(right) - 'a']--;
+//             left++;
+//             right++;
+//             valid = true;
+//             for(int j = 0; j < 26; j++){
+//                 if(freq[j] != 0){
+//                     valid = false;
+//                     break;
+//                 }
+//             }
+//             if(valid){
+//                 System.out.println("Valid");
+//                 return;
+//             }
+//         }
+//         System.out.println("Invalid");
+//     }
+// }
+
+//Practice
+public class PermutationString {
     public static void main(String[] args) {
-        String s1 = "ab";
-        String s2 = "eidbaooo";
+        String s1 = "ab", s2 = "eidbaooo";
         int n1 = s1.length(), n2 = s2.length();
-        if(n1 > n2){
+        if (n1 > n2) {
             System.out.println("Invalid");
             return;
         }
-        int left = 0, right = n1;
         int[] freq = new int[26];
-        for(int i = 0; i < n1; i++){
+        for (int i = 0; i < n1; i++) {
             freq[s1.charAt(i) - 'a']++;
         }
-        for(int i = 0; i < n1; i++){
+        for (int i = 0; i < n1; i++) {
             freq[s2.charAt(i) - 'a']--;
         }
         boolean valid = true;
-        for(int j = 0; j < 26; j++){
-            if(freq[j] != 0){
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] != 0) {
                 valid = false;
-                break;
+                break;    
             }
         }
         if(valid){
-            System.out.println("Valid");
+            System.out.println("valid");
             return;
         }
-        for(int i = n1; i < n2; i++){
+        int left = 0, right = n1;
+        for (int i = n1; i < n2; i++) {
             freq[s2.charAt(left) - 'a']++;
             freq[s2.charAt(right) - 'a']--;
             left++;
             right++;
             valid = true;
-            for(int j = 0; j < 26; j++){
-                if(freq[j] != 0){
+            for (int j = 0; j < 26; j++) {
+                if (freq[j] != 0) {
                     valid = false;
                     break;
                 }
